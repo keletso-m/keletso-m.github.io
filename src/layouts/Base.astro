@@ -1,15 +1,27 @@
 ---
-const { title = 'Keletso Monyamane' } = Astro.props;
+const { title = 'Keletso Monyamane | Software Developer' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Portfolio of Keletso Monyamane: systems, backend and security projects." />
     <title>{title}</title>
   </head>
   <body>
-    <header><a href="/">Keletso Monyamane</a></header>
+    <header>
+      <a href="/">Keletso Monyamane</a>
+      <nav>
+        <a href="/#about">About</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
     <main><slot /></main>
+    <footer id="contact">
+      <h2>Contact</h2>
+      <p><a href="https://github.com/keletso-m">GitHub</a></p>
+    </footer>
   </body>
 </html>

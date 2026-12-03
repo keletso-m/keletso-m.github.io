@@ -1,33 +1,45 @@
 ---
 title: EventForge
-summary: Distributed event processing system with SQS-backed workers, retries with backoff, a dead-letter queue and an Angular UI.
-stack: [Java, Spring Boot, PostgreSQL, AWS SQS, Docker, Angular]
+summary: Event-driven system showing reliable async processing with SQS-backed workers, idempotency, exponential-backoff retries and a dead-letter queue.
+stack: [Java 21, Spring Boot, PostgreSQL, AWS SQS, Angular, Docker, GitHub Actions]
+repo: https://github.com/keletso-m/EventForge
 featured: false
 order: 4
 ---
 
-EventForge demonstrates asynchronous processing with independent, horizontally scalable workers.
+How do distributed systems reliably process work? EventForge is built to answer that: durable storage, queue-based decoupling, independent workers, idempotency, retries with backoff, and a dead-letter queue.
+
+Clients submit events over a REST API. Each event is persisted, placed on a queue, and processed by independent workers that scale separately from the API. An Angular dashboard shows every event's status.
 
 ## How it works
 
-A REST API ingests events and persists them to PostgreSQL, then places them on an SQS queue. Separate worker processes poll the queue and process events.
+- **Ingestion:** the event is saved as PENDING and its ID sent to SQS before the API returns 201, so it is durable before any processing starts
+- **Idempotency:** SQS delivers at least once, so a worker claims each event with an atomic conditional update. Only one worker can win, and messages for finished events are discarded
+- **Retries with backoff:** on failure the worker increments the attempt count and changes the message's visibility timeout to 5s, 10s, 20s and so on (capped at 5 minutes), so the message is redelivered after the delay
+- **Dead-letter handling:** after 3 receives, the redrive policy moves the message to a DLQ, where a second poller marks the event FAILED
 
-## Reliability features
+**Event lifecycle:** PENDING → PROCESSING → COMPLETED. On failure: RETRYING → PROCESSING again, and after repeated failures FAILED (via the DLQ).
 
-- Idempotent workers with atomic claim of each event
-- Retries with exponential backoff and a max attempt count
-- Redelivery after SQS visibility timeout
-- Dead-letter queue with its own poller
-- Event status lifecycle: PENDING, PROCESSING, COMPLETED, RETRYING, FAILED
+## Scaling
 
-## Frontend
+The API and the workers are the same Spring Boot image. A single setting decides whether an instance polls the queue, so API and worker containers deploy and scale independently (`docker compose up -d --scale worker=3`).
 
-Angular UI (separate repo) with an event list and a submit form.
+## Running it
 
-## Local development
+Docker Compose brings up the whole stack: Postgres, LocalStack (SQS), the API, workers and the Angular dashboard served by nginx. Queues and the redrive policy are created automatically on startup.
 
-Docker Compose runs PostgreSQL and LocalStack so the full flow works without an AWS account.
+## Testing and CI
 
-## In progress
+Unit tests and the UI build run on every push through GitHub Actions.
 
-Dockerfiles, Kubernetes manifests and an optional AWS EKS deployment.
+## Known limitations
+
+- A worker crash mid-processing leaves the event stuck in PROCESSING
+- The processing step is simulated; a dedicated failing event type demonstrates the retry path
+- The dashboard polls every 2 seconds rather than using push updates
+
+## Roadmap
+
+- Reaper that reclaims stale PROCESSING events
+- Kubernetes manifests, tested on a local kind cluster
+- Deployment to AWS: EKS, ECR, SQS and RDS

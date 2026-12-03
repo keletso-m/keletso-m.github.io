@@ -1,25 +1,42 @@
 ---
 title: Sentinel
-summary: Security monitoring and fraud detection system with explainable 0-100 risk scoring, incident workflows and a live dashboard.
-stack: [Python, FastAPI, SQLite, React]
+summary: Real-time security monitoring and fraud detection with explainable 0-100 risk scores, a live dashboard and a voice-queryable MCP interface.
+stack: [Python, FastAPI, SQLite, React, MCP, GitHub Actions]
 repo: https://github.com/keletso-m/Security-monitoring-and-Fraud-Detection-System
 featured: true
 order: 1
 ---
 
-Sentinel ingests security and transaction events, scores them for risk, and raises alerts that analysts can triage through an incident workflow.
+Sentinel watches user activity and transactions, scores each event for risk from 0 to 100, and raises an incident when something looks dangerous, always with the exact reasons behind the score. Incidents can be worked through a live dashboard, a REST API, or by asking an AI assistant through a built-in Model Context Protocol (MCP) server.
 
-## What it does
+## Why it exists
 
-- Activity detector and transaction scorer feed a central risk engine that produces an explainable 0-100 score
-- Event correlation links related events, with per-user and per-entity history
-- Alert handler with console and NDJSON log output
-- Incident severity workflow with states
-- JWT authentication and authorization, plus API rate limiting
-- Event simulator/agent for generating realistic traffic
-- MCP server exposing read-only tools over Streamable HTTP, and a voice demo
-- React dashboard (overview, incidents, event submission, search/filter) and Swagger/OpenAPI docs
+Most monitoring tools hand you a number and leave you to work out what it means. In Sentinel every flag is explainable: an incident carries the signals that produced it, such as seven failed logins against a threshold of five, access at 04:00 UTC and a never-seen IP, so an analyst can judge it in seconds.
 
-## Roadmap
+## Features
 
-Email/SMS alerts via Twilio, then a Kafka event pipeline, Prometheus metrics and Grafana.
+- **Explainable risk engine:** rule-based signals blended into a 0-100 score and a severity level (LOW to CRITICAL), with every reason stored on the incident
+- **Activity and transaction scoring** through the same engine
+- **Live dashboard:** React app with login, overview, and an incidents view with search, filters and auto-refresh
+- **Authenticated API:** FastAPI with JWT auth, admin and viewer roles, and rate limiting
+- **MCP server:** five read-only tools over the Streamable HTTP transport, run as a separate process with its own read-only account
+- **Voice demo:** a browser page that listens, calls the MCP tools and speaks the answer
+- **Simulator** that generates realistic normal and malicious activity
+- **Tooling:** one-command start/stop script and a check script that verifies the stack, including MCP transport rules (Origin validation, protocol version, session handling)
+
+## Testing
+
+pytest suite with all tests passing, run on every push through GitHub Actions.
+
+## Security model
+
+Least privilege for assistants (read-only MCP account), local-only binding by default with DNS-rebinding protection, hashed passwords, and secrets kept out of git.
+
+## Known gaps and roadmap
+
+Stated openly, as in the README:
+
+- The MCP endpoint has no client authentication yet, which is fine on localhost but needs fixing before network exposure ([issue 21](https://github.com/keletso-m/Security-monitoring-and-Fraud-Detection-System/issues/21))
+- Voice routing uses keyword rules, not a language model ([issue 22](https://github.com/keletso-m/Security-monitoring-and-Fraud-Detection-System/issues/22))
+- The dashboard doesn't yet cover every backend capability
+- Per-IP rate limiting, alert routing by severity, and real data sources beyond the simulator

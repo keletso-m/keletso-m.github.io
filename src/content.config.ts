@@ -9,6 +9,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     repo: z.string().url().optional(),
     live: z.string().url().optional(),
+    image: z.string().optional(),
+    screenshots: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),
   }),

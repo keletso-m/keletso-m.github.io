@@ -3,6 +3,8 @@ title: Apex HTTP Server
 summary: Production-style HTTP server in C++ with an epoll event loop, bounded thread pool, rate limiting and a fuzz-tested parser.
 stack: [C++, Linux, epoll, GoogleTest, Docker, systemd]
 featured: true
+image: /images/projects/apex-1.jpg
+screenshots: [/images/projects/apex-1.jpg, /images/projects/apex-2.jpg]
 order: 3
 ---
 

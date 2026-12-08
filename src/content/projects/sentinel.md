@@ -4,6 +4,8 @@ summary: Real-time security monitoring and fraud detection with explainable 0-10
 stack: [Python, FastAPI, SQLite, React, MCP, GitHub Actions]
 repo: https://github.com/keletso-m/Security-monitoring-and-Fraud-Detection-System
 featured: true
+image: /images/projects/sentinel.gif
+screenshots: [/images/projects/sentinel-1.jpg, /images/projects/sentinel-2.jpg]
 order: 1
 ---
 

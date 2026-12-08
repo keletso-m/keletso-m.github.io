@@ -1,8 +1,9 @@
 ---
 const { project } = Astro.props;
-const { title, summary, stack } = project.data;
+const { title, summary, stack, image } = project.data;
 ---
 <article class="card">
+  {image && <img class="cover" src={image} alt={`${title} preview`} loading="lazy" />}
   <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
   <p>{summary}</p>
   <ul class="chips">{stack.map((s) => <li>{s}</li>)}</ul>

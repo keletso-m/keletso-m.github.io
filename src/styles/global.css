@@ -173,3 +173,10 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
   .about-hero { grid-template-columns: 1fr; }
   .portrait { width: 200px; }
 }
+
+/* Project media */
+.cover { width: calc(100% + 2.8rem); margin: -1.4rem -1.4rem 1rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px 14px 0 0; border-bottom: 1px solid var(--border); display: block; }
+.hero-media { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 0 0 1.5rem; display: block; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+.shots img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; transition: border-color 0.15s; }
+.shots a:hover img { border-color: var(--accent); }

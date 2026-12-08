@@ -19,5 +19,13 @@ const { Content } = await render(p);
     {p.data.repo && <a class="btn" href={p.data.repo}>View repo</a>}
     {p.data.live && <a class="btn" href={p.data.live}>Live site</a>}
   </p>
+  {p.data.image && <img class="hero-media" src={p.data.image} alt={`${p.data.title} demo`} />}
+  {p.data.screenshots.length > 0 && (
+    <div class="shots">
+      {p.data.screenshots.map((s) => (
+        <a href={s} target="_blank" rel="noopener"><img src={s} alt={`${p.data.title} screenshot`} loading="lazy" /></a>
+      ))}
+    </div>
+  )}
   <div class="prose"><Content /></div>
 </Base>

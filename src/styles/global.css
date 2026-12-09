@@ -210,3 +210,7 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
   .about-hero { grid-template-columns: 1fr; }
   .about-hero .portrait { order: -1; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero > div > :nth-child(5) { animation-delay: 0.75s; }
+}

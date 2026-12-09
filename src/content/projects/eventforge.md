@@ -4,6 +4,8 @@ summary: Event-driven system showing reliable async processing with SQS-backed w
 stack: [Java 21, Spring Boot, PostgreSQL, AWS SQS, Angular, Docker, GitHub Actions]
 repo: https://github.com/keletso-m/EventForge
 featured: false
+image: /images/projects/eventforge-1.jpg
+screenshots: [/images/projects/eventforge-1.jpg, /images/projects/eventforge-2.jpg]
 order: 4
 ---
 

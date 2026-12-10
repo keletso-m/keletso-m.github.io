@@ -223,3 +223,14 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
 
 /* Mermaid diagrams */
 .mermaid { overflow-x: auto; margin: 1.5rem 0; text-align: center; }
+
+/* Placeholder cover for projects without media yet */
+.cover-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.10));
+}
+}

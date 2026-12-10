@@ -4,7 +4,9 @@ const { project } = Astro.props;
 const { title, summary, stack, image, status } = project.data;
 ---
 <article class="card">
-  {image && <img class="cover" src={image} alt={`${title} preview`} loading="lazy" />}
+  {image
+    ? <img class="cover" src={image} alt={`${title} preview`} loading="lazy" />
+    : <div class="cover cover-placeholder" aria-hidden="true">{title}</div>}
   <StatusBadge status={status} />
   <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
   <p>{summary}</p>

@@ -1,4 +1,5 @@
 ---
+status: in-progress
 title: TaskFlow
 summary: Jira-inspired project and task management platform built on Clean Architecture with real-time Kanban updates.
 stack: [C#, .NET 10, ASP.NET Core, Blazor, EF Core, PostgreSQL, SignalR, Docker]

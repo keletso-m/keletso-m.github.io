@@ -1,0 +1,11 @@
+---
+const { status = 'shipped' } = Astro.props;
+const labels = { shipped: 'Shipped', 'in-progress': 'In progress', planned: 'Planned' };
+---
+<span class={`badge ${status}`}>{labels[status]}</span>
+<style>
+  .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid currentColor; }
+  .shipped { color: #16a34a; background: rgba(22, 163, 74, 0.12); }
+  .in-progress { color: #d97706; background: rgba(217, 119, 6, 0.12); }
+  .planned { color: #6b7280; background: rgba(107, 114, 128, 0.12); }
+</style>

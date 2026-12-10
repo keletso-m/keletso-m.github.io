@@ -1,4 +1,5 @@
 ---
+status: in-progress
 title: EventForge
 summary: Event-driven system showing reliable async processing with SQS-backed workers, idempotency, exponential-backoff retries and a dead-letter queue.
 stack: [Java 21, Spring Boot, PostgreSQL, AWS SQS, Angular, Docker, GitHub Actions]

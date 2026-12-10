@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -13,6 +15,8 @@ const { Content } = await render(p);
 <Base title={`${p.data.title} | Keletso Monyamane`}>
   <a class="back" href="/#projects">← All projects</a>
   <h1 class="page-title">{p.data.title}</h1>
+  <StatusBadge status={p.data.status} />
+  <StatusBadge status={p.data.status} />
   <p class="lead">{p.data.summary}</p>
   <ul class="chips">{p.data.stack.map((s) => <li>{s}</li>)}</ul>
   <p class="actions">

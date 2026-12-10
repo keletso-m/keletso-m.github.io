@@ -47,3 +47,19 @@ After v1.0.0, the same binary benchmarked at ~24k req/s on one run and ~8-9k on 
 **What's still open.** The logger is still synchronous. Moving log I/O to a queued writer, so it can never affect request latency, is deferred work.
 
 **Takeaway.** Benchmark with output redirected from the start, and gate output by level from day one.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C["Clients"] --> E["epoll event loop"]
+  E -->|"ready connection"| P["Worker thread pool"]
+  P --> H["HttpParser"]
+  H --> RL{"Rate limiter"}
+  RL -->|"over limit"| R429["429 Too Many Requests"]
+  RL -->|"allowed"| RT["Router"]
+  RT --> S["Static files"]
+  RT --> M["/metrics"]
+  P -->|"keep-alive: re-arm"| E
+  M --> PR["Prometheus, then Grafana"]
+```

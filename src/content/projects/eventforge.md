@@ -46,3 +46,18 @@ Unit tests and the UI build run on every push through GitHub Actions.
 - Reaper that reclaims stale PROCESSING events
 - Kubernetes manifests, tested on a local kind cluster
 - Deployment to AWS: EKS, ECR, SQS and RDS
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C["Client"] -->|"submit event"| API["REST API (Spring Boot)"]
+  API -->|"1. save as PENDING"| DB[("PostgreSQL")]
+  API -->|"2. send event ID"| Q["SQS queue"]
+  API -->|"3. return 201"| C
+  Q --> W["Workers (scale independently)"]
+  W -->|"atomic claim"| DB
+  W -->|"on failure: backoff via visibility timeout"| Q
+  Q -->|"retries exhausted"| DLQ["Dead-letter queue"]
+  UI["Angular dashboard"] -->|"event status"| API
+```

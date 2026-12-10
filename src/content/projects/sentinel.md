@@ -42,3 +42,15 @@ Stated openly, as in the README:
 - Voice routing uses keyword rules, not a language model ([issue 22](https://github.com/keletso-m/Security-monitoring-and-Fraud-Detection-System/issues/22))
 - The dashboard doesn't yet cover every backend capability
 - Per-IP rate limiting, alert routing by severity, and real data sources beyond the simulator
+
+## Architecture
+
+```mermaid
+flowchart LR
+  SIM["Simulator"] -->|"activity and transactions"| API["FastAPI (JWT, roles, rate limiting)"]
+  API --> ENG["Risk engine: rule-based signals"]
+  ENG -->|"0-100 score, severity, reasons"| DB[("SQLite")]
+  UI["React dashboard"] -->|"login, incidents"| API
+  MCP["MCP server (separate process, read-only account)"] -->|"read-only tools"| API
+  AI["AI assistant / voice demo"] -->|"asks questions"| MCP
+```

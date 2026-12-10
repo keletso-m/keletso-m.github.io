@@ -31,3 +31,19 @@ Multi-stage Docker build with a non-root runtime image, plus a hardened systemd 
 ## Roadmap
 
 TLS and reverse proxy mode are deferred to a later release.
+
+## Performance investigation: a 3x throughput drop
+
+After v1.0.0, the same binary benchmarked at ~24k req/s on one run and ~8-9k on the next.
+
+**Ruling things out.** I checked rate limiter contention, thermal throttling and stale TIME_WAIT connections. None of them explained it.
+
+**The cause.** The logger wrote every entry to `std::cout` regardless of level. With a terminal attached, worker threads blocked on synchronous terminal writes under load.
+
+**The proof.** Redirecting the server's output to `/dev/null` brought ~24k req/s back on the same binary.
+
+**The fix.** A separate `console_level_` threshold (default WARN) decouples console output from file logging.
+
+**What's still open.** The logger is still synchronous. Moving log I/O to a queued writer, so it can never affect request latency, is deferred work.
+
+**Takeaway.** Benchmark with output redirected from the start, and gate output by level from day one.

@@ -214,3 +214,9 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   .about-hero > div > :nth-child(5) { animation-delay: 0.75s; }
 }
+
+/* Blue frame around portrait */
+.portrait {
+  border: 4px solid #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}

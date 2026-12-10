@@ -1,9 +1,11 @@
 ---
+import StatusBadge from './StatusBadge.astro';
 const { project } = Astro.props;
-const { title, summary, stack, image } = project.data;
+const { title, summary, stack, image, status } = project.data;
 ---
 <article class="card">
   {image && <img class="cover" src={image} alt={`${title} preview`} loading="lazy" />}
+  <StatusBadge status={status} />
   <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
   <p>{summary}</p>
   <ul class="chips">{stack.map((s) => <li>{s}</li>)}</ul>

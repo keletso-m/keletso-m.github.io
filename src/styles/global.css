@@ -307,3 +307,5 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   .card.slide { opacity: 1; translate: 0 0; transition: none; }
 }
+
+.card.slide:not(.ready) { transition: none; }

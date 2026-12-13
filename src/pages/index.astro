@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import About from '../components/About.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Experience from "../components/Experience.astro";
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
@@ -16,4 +17,6 @@ const projects = (await getCollection('projects')).sort(
       {projects.map((p) => <ProjectCard project={p} />)}
     </div>
   </section>
+  <Experience />
+  <script src="../scripts/cards-in.js"></script>
 </Base>

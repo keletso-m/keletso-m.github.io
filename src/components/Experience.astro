@@ -3,36 +3,36 @@ const education = [
   {
     title: "BSc in Computing (part-time)",
     org: "UNISA",
-    period: "YYYY – Present",
-    note: "One module remaining.",
+    period: "Graduating 2027",
+    note: "Final module in progress.",
   },
   {
     title: "Software Engineering Learner Program",
     org: "WeThinkCode_",
-    period: "YYYY – YYYY",
+    period: "Sep 2024 – Jan 2026",
     note: "Project-based software engineering training.",
   },
 ];
 
 const experience = [
   {
-    title: "Technical Collaborator & Fractional Advisor",
-    org: "Early-stage startups",
-    period: "YYYY – Present",
-    note: "Help founders go from concept to investor-ready prototypes.",
+    title: "Technical Collaborator",
+    org: "AxiomPrime",
+    period: "",
+    note: "Built a prototype that was presented to the company's development partner to turn into a working product and pitch to investors.",
   },
 ];
 ---
 
 <section id="experience" class="experience">
-  <h2>Education & Experience</h2>
+  <h2>Education &amp; Experience</h2>
   <div class="columns">
     <div>
       <h3>Education</h3>
       <ul class="timeline">
         {education.map((e) => (
           <li class="reveal">
-            <span class="period">{e.period}</span>
+            {e.period && <span class="period">{e.period}</span>}
             <strong>{e.title}</strong>
             <span class="org">{e.org}</span>
             <p>{e.note}</p>
@@ -45,7 +45,7 @@ const experience = [
       <ul class="timeline">
         {experience.map((e) => (
           <li class="reveal">
-            <span class="period">{e.period}</span>
+            {e.period && <span class="period">{e.period}</span>}
             <strong>{e.title}</strong>
             <span class="org">{e.org}</span>
             <p>{e.note}</p>

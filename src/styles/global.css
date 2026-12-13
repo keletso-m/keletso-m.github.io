@@ -98,7 +98,7 @@ h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin: 3.5rem 0 1.25rem; }
 #about li strong { display: block; color: var(--text); margin-bottom: 0.25rem; }
 
 /* Project cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
 .card {
   position: relative;
   background: var(--surface);
@@ -234,3 +234,54 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.10));
 }
 }
+
+/* Project cards: roomier layout */
+@media (min-width: 800px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 2.25rem; }
+  /* odd one out spans the full row with a wider crop */
+  .grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .grid > .card:last-child:nth-child(odd) .cover { aspect-ratio: 21 / 9; }
+}
+.card { padding: 1.75rem; }
+.card .cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.1rem;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+/* fade/slide in on scroll (browsers that support it) */
+@supports (animation-timeline: view()) {
+  .card {
+    animation: card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Project cards: more compact */
+.grid { max-width: 920px; margin-inline: auto; }
+@media (min-width: 800px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.75rem);
+  }
+  .grid > .card:last-child:nth-child(odd) .cover { aspect-ratio: 16 / 9; }
+}
+.card { padding: 1.1rem; }
+.card h3 { font-size: 1.05rem; }
+.card p { font-size: 0.92rem; }
+.card .cover { margin-bottom: 0.8rem; }

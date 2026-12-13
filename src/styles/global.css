@@ -327,3 +327,36 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   .about-hero .caret { display: none; }
 }
+
+/* Background: faint dot grid + soft accent glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 14%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 25%, transparent 85%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 25%, transparent 85%);
+}
+.about-hero { position: relative; isolation: isolate; }
+.about-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  top: -25%;
+  width: 70%;
+  height: 150%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) 24%, transparent),
+    transparent
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}

@@ -6,6 +6,7 @@ stack: [C#, .NET 10, ASP.NET Core, Blazor, EF Core, PostgreSQL, SignalR, Docker]
 repo: https://github.com/keletso-m/TaskFlow
 featured: true
 order: 2
+image: /images/projects/taskview1.png
 ---
 
 TaskFlow is a Jira-style project management app: projects, members with roles, tasks, and a live Kanban board.

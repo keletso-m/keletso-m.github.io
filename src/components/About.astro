@@ -42,3 +42,23 @@
   }
 </script>
 
+
+<script>
+  const list = document.querySelector('#about > ul');
+  if (list) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.querySelectorAll('li').forEach((li, n) => {
+            (li as HTMLElement).style.setProperty('--n', String(n));
+          });
+          e.target.classList.add('tech-in');
+          io.unobserve(e.target);
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(list);
+  }
+</script>

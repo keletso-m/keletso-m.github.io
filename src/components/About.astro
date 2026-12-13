@@ -41,3 +41,24 @@
     tick();
   }
 </script>
+
+<script>
+  const tech = document.querySelector('.tech');
+  if (tech) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          let n = 0;
+          e.target.querySelectorAll('.tech-chips li').forEach((li) => {
+            (li as HTMLElement).style.setProperty('--n', String(n++));
+          });
+          e.target.classList.add('tech-in');
+          io.unobserve(e.target);
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(tech);
+  }
+</script>

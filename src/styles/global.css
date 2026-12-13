@@ -233,7 +233,6 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
   color: rgba(56, 189, 248, 0.55);
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.10));
 }
-}
 
 /* Project cards: roomier layout */
 @media (min-width: 800px) {

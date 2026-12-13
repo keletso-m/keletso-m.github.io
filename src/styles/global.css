@@ -312,3 +312,18 @@ footer h2 { margin-top: 0; font-size: 1.25rem; color: var(--text); }
   opacity: 0.85;
   margin-top: -0.25rem;
 }
+
+.about-hero .role { min-height: 1.6em; }
+.about-hero .caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-hero .caret { display: none; }
+}

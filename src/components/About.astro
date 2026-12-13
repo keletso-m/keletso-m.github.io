@@ -3,7 +3,7 @@
     <img class="portrait" src="/images/profile.jpg" alt="Keletso Monyamane holding a snake plant in an orange mug" width="260" height="347" />
     <div>
       <h1>Keletso Monyamane</h1>
-      <p class="role">Full-Stack Development | Software Engineering</p>
+      <p class="role" aria-label="Full-Stack Development | Software Engineering"><span id="typed">Full-Stack Development | Software Engineering</span><span class="caret" aria-hidden="true"></span></p>
       <p>
         I build things end to end, from low-level systems to cloud-scale
         backends: a C++ HTTP server on an epoll event loop, a fraud detection
@@ -21,3 +21,23 @@
     <li><strong>Data and cloud:</strong> PostgreSQL, SQLite, AWS SQS, GitHub Actions</li>
   </ul>
 </section>
+
+<script>
+  const el = document.getElementById('typed');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce) {
+    const phrases = ['Full-Stack Development', 'Software Engineering'];
+    let p = 0, i = 0, deleting = false;
+    const tick = () => {
+      const word = phrases[p];
+      i += deleting ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      let delay = deleting ? 45 : 90;
+      if (!deleting && i === word.length) { deleting = true; delay = 1600; }
+      else if (deleting && i === 0) { deleting = false; p = (p + 1) % phrases.length; delay = 450; }
+      setTimeout(tick, delay);
+    };
+    el.textContent = '';
+    tick();
+  }
+</script>

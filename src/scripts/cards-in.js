@@ -1,18 +1,16 @@
-const cards = document.querySelectorAll('.grid .card');
+const cards = [...document.querySelectorAll('.grid .card')];
+const last = cards.length - 1;
+
 const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
+      if (!e.isIntersecting) return;
+      const i = cards.indexOf(e.target);
+      const odd = cards.length % 2 === 1 && i === last;
+      e.target.classList.add(odd ? 'fly-up' : i % 2 === 0 ? 'fly-left' : 'fly-right');
+      io.unobserve(e.target);
     });
   },
-  { threshold: 0.15 }
+  { threshold: 0.1 }
 );
-cards.forEach((c) => {
-  c.classList.add('slide');   // hidden start state, applied instantly
-  void c.offsetWidth;         // force reflow so no transition plays
-  c.classList.add('ready');   // now enable the slide-in transition
-  io.observe(c);
-});
+cards.forEach((c) => io.observe(c));

@@ -1,0 +1,73 @@
+---
+const education = [
+  {
+    title: "BSc in Computing (part-time)",
+    org: "UNISA",
+    period: "YYYY – Present",
+    note: "One module remaining.",
+  },
+  {
+    title: "Software Engineering Learner Program",
+    org: "WeThinkCode_",
+    period: "YYYY – YYYY",
+    note: "Project-based software engineering training.",
+  },
+];
+
+const experience = [
+  {
+    title: "Technical Collaborator & Fractional Advisor",
+    org: "Early-stage startups",
+    period: "YYYY – Present",
+    note: "Help founders go from concept to investor-ready prototypes.",
+  },
+];
+---
+
+<section id="experience" class="experience">
+  <h2>Education & Experience</h2>
+  <div class="columns">
+    <div>
+      <h3>Education</h3>
+      <ul class="timeline">
+        {education.map((e) => (
+          <li class="reveal">
+            <span class="period">{e.period}</span>
+            <strong>{e.title}</strong>
+            <span class="org">{e.org}</span>
+            <p>{e.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3>Experience</h3>
+      <ul class="timeline">
+        {experience.map((e) => (
+          <li class="reveal">
+            <span class="period">{e.period}</span>
+            <strong>{e.title}</strong>
+            <span class="org">{e.org}</span>
+            <p>{e.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience { padding: 4rem 1.5rem; max-width: 960px; margin: 0 auto; }
+  .columns { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid currentColor; }
+  .timeline li { position: relative; padding: 0 0 1.5rem 1.25rem; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -6px; top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 50%; background: currentColor;
+  }
+  .period { display: block; font-size: 0.8rem; opacity: 0.7; }
+  .org { display: block; opacity: 0.85; }
+  .reveal { opacity: 0; transform: translateY(12px); animation: in 0.6s ease forwards; }
+  .reveal:nth-child(2) { animation-delay: 0.15s; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+</style>

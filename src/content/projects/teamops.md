@@ -4,6 +4,7 @@ summary: Enterprise incident and risk management platform combining incident tra
 stack: [TypeScript, React, NestJS, PostgreSQL, Prisma]
 featured: false
 order: 5
+status: in-progress
 ---
 
 TeamOps brings incident management, enterprise risk management and security operations into one platform, modeled on tools like PagerDuty, Jira Service Management and ServiceNow.

@@ -76,17 +76,21 @@ const experience = [
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const i = cols.indexOf(e.target as HTMLElement);
-        e.target.classList.add(i % 2 === 0 ? 'exp-left' : 'exp-right');
-        e.target.querySelectorAll('li').forEach((li, n) => {
-          (li as HTMLElement).style.setProperty('--n', String(n));
-          li.classList.add('exp-item');
-        });
-        io.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const cls = cols.indexOf(el) % 2 === 0 ? 'exp-left' : 'exp-right';
+        if (e.intersectionRatio >= 0.15) {
+          el.classList.add(cls);
+          el.querySelectorAll('li').forEach((li, n) => {
+            (li as HTMLElement).style.setProperty('--n', String(n));
+            li.classList.add('exp-item');
+          });
+        } else if (e.intersectionRatio === 0) {
+          el.classList.remove(cls);
+          el.querySelectorAll('li').forEach((li) => li.classList.remove('exp-item'));
+        }
       });
     },
-    { threshold: 0.15 }
+    { threshold: [0, 0.15] }
   );
   cols.forEach((c) => io.observe(c));
 </script>

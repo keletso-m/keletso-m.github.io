@@ -71,3 +71,22 @@ const experience = [
   .reveal:nth-child(2) { animation-delay: 0.15s; }
   @keyframes in { to { opacity: 1; transform: none; } }
 </style>
+<script>
+  const cols = [...document.querySelectorAll('#experience .columns > div')];
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const i = cols.indexOf(e.target as HTMLElement);
+        e.target.classList.add(i % 2 === 0 ? 'exp-left' : 'exp-right');
+        e.target.querySelectorAll('li').forEach((li, n) => {
+          (li as HTMLElement).style.setProperty('--n', String(n));
+          li.classList.add('exp-item');
+        });
+        io.unobserve(e.target);
+      });
+    },
+    { threshold: 0.15 }
+  );
+  cols.forEach((c) => io.observe(c));
+</script>
